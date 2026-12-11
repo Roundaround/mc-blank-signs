@@ -4,10 +4,10 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import me.roundaround.blanksigns.config.BlankSignsConfig;
 import me.roundaround.blanksigns.generated.Constants;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.permissions.Permissions;
 
 public final class BlankSignsCommand {
   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -19,7 +19,7 @@ public final class BlankSignsCommand {
 
   private static LiteralArgumentBuilder<CommandSourceStack> reloadSub() {
     return Commands.literal("reload")
-        .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         .executes((context) -> {
           BlankSignsConfig config = BlankSignsConfig.getInstance();
           config.syncWithStore();
@@ -35,7 +35,7 @@ public final class BlankSignsCommand {
 
   private static LiteralArgumentBuilder<CommandSourceStack> enableSub() {
     return Commands.literal("enable")
-        .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         .executes((context) -> {
           BlankSignsConfig config = BlankSignsConfig.getInstance();
           config.modEnabled.setValue(true);
@@ -57,7 +57,7 @@ public final class BlankSignsCommand {
 
   private static LiteralArgumentBuilder<CommandSourceStack> disableSub() {
     return Commands.literal("disable")
-        .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
         .executes((context) -> {
           BlankSignsConfig config = BlankSignsConfig.getInstance();
           config.modEnabled.setValue(false);
